@@ -60,6 +60,8 @@ Try the full cycle in about 8 minutes: start the line with `Quick demo:`. That g
 
 On 8 Dec 2026 a full cycle ran from the live demo: create, join, lock, an outside trade, result, settle and claim. The settled bet is here: https://flowish.github.io/betpal/#/bet/DfWGkeDMHFEUScosF3D9zhHjcdk7qCd7t5vjng9Z8HP6
 
+A live market from the demo stays open until 14 Dec 2026, so you can trade on it with a fresh wallet: https://flowish.github.io/betpal/#/bet/8N6DJWfrzxknCegwhLLTWzFM6gymqsXQG5JeVRghHPUp
+
 The pm-AMM faucet currently gives each burner wallet 0.02 SOL, which covers joining and trading. Creating and locking a bet took about 0.03 SOL in that run. If the wallet runs short, paste its address into https://faucet.solana.com.
 
 ## Limits
