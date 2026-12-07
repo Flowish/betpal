@@ -99,11 +99,17 @@ export interface MarketQuote {
 export async function readMarket(client: PmAmmClient, market: PublicKey): Promise<MarketQuote | null> {
   const m = await client.fetchMarket(market);
   if (!m) return null;
+  // Stored reserves are as of lastAccrualTs; every swap accrues first, which shrinks them
+  // with L_eff = L0 * sqrt(T - t) at an unchanged price. Quote against the rescaled pool.
   const now = Math.floor(Date.now() / 1000);
-  const lEff = i80f48ToNumber(m.lZero) * Math.sqrt(Math.max(m.endTs.toNumber() - now, 1));
-  const x = i80f48ToNumber(m.reserveYes);
-  const y = i80f48ToNumber(m.reserveNo);
-  const priceYes = priceFromReserves(x, y, lEff);
+  const end = m.endTs.toNumber();
+  const l0 = i80f48ToNumber(m.lZero);
+  const lLast = l0 * Math.sqrt(Math.max(end - m.lastAccrualTs.toNumber(), 1));
+  const lEff = l0 * Math.sqrt(Math.max(end - now, 1));
+  const k = lLast > 0 ? Math.min(lEff / lLast, 1) : 1;
+  const priceYes = priceFromReserves(i80f48ToNumber(m.reserveYes), i80f48ToNumber(m.reserveNo), lLast);
+  const x = i80f48ToNumber(m.reserveYes) * k;
+  const y = i80f48ToNumber(m.reserveNo) * k;
   return {
     priceYes: Number.isFinite(priceYes) ? priceYes : 0.5,
     resolved: m.resolved,
