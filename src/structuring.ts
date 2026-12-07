@@ -146,7 +146,12 @@ export function structure(text: string, now = new Date()): BetTerms {
 
   let date: Date;
   let label: string;
-  if (quickDemo) {
+  if (quickDemo && deadline && deadline.date.getTime() - now.getTime() > 3_600_000) {
+    // Demo with a real deadline: short join window, then a market that stays live until then.
+    date = deadline.date;
+    label = `${deadline.label} (demo: 90 s to join)`;
+    notes.push("Demo: 90 s to join, then the market stays live until the deadline.");
+  } else if (quickDemo) {
     date = new Date(now.getTime() + 8 * 60_000);
     label = "quick demo (about 8 minutes)";
     notes.push("Quick demo: 90 s to join, outcome after ~8 min.");
@@ -169,11 +174,11 @@ export function structure(text: string, now = new Date()): BetTerms {
 
 /**
  * Splits the time until the deadline into a join window and a market window.
- * Join window: 10% of the time, between 90 s and 24 h; the market runs until the deadline.
+ * Join window: 10% of the time, between 90 s and 24 h (90 s for demos); the market runs until the deadline.
  */
-export function windows(deadline: Date, now = new Date()) {
+export function windows(deadline: Date, now = new Date(), quick = false) {
   const total = Math.floor((deadline.getTime() - now.getTime()) / 1000);
-  const commit = Math.max(90, Math.min(24 * 3600, Math.floor(total * 0.1)));
+  const commit = quick ? 90 : Math.max(90, Math.min(24 * 3600, Math.floor(total * 0.1)));
   const market = Math.max(360, total - commit);
   return { commitDurationSecs: commit, marketDurationSecs: market };
 }
