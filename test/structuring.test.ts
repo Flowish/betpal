@@ -36,4 +36,11 @@ assert.equal(t.deadline.getFullYear(), 2027);
 w = windows(t.deadline, now);
 assert.equal(w.commitDurationSecs, 24 * 3600);
 
+t = structure("Demo: I bet 20 USDC that SOL closes above $250 by Dec 14", now);
+assert.equal(t.quickDemo, true);
+assert.equal(t.question, "SOL closes above $250 by Dec 14?");
+assert.equal(t.deadline.getDate(), 14);
+w = windows(t.deadline, now, t.quickDemo);
+assert.equal(w.commitDurationSecs, 90);
+
 console.log("structuring: all checks passed");
