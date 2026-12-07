@@ -13,7 +13,7 @@ Built for the Solana Foundation **Perps and Prediction Markets** hackathon (cons
 
 1. **Type it.** `I bet @sam 20 USDC that SOL closes above $250 by Friday`
 2. **Check the terms.** BetPal pulls out the question, the stake and the deadline with plain parsing rules (`src/structuring.ts`, no model call). Every field is shown and editable before anything is sent.
-3. **Lock.** One tap creates a pm-AMM **bet vault** and locks your stake on YES. Share the link; your friend takes NO.
+3. **Lock.** One tap creates a pm-AMM **bet vault** and locks your stake on YES. Share the link; your friend takes the other side.
 4. **Odds from stakes.** 20 on YES against 10 on NO opens at 67%. Half of the pot becomes liquidity on a pm-AMM market, so people outside the bet can back a side too. The 2% swap fee's creator half flows back into the pot.
 5. **Settle.** After the deadline the resolver posts the result, anyone can settle, and winners claim the pot pro-rata. If no result is posted, anyone can void the bet and every stake is refunded.
 
