@@ -93,12 +93,27 @@ export type FundResult =
   | { funded: true; signature: string; usdc: number; sol: number }
   | { funded: false; reason: string; retryAfterSecs?: number };
 
+// The faucet pays its SOL drip from the mUSDC mint authority and keeps a 2 SOL reserve.
+// When the 0.2 SOL "builder" drip would dip into that reserve it is skipped entirely,
+// so fall back to the 0.02 SOL "player" drip, which still covers joining a bet.
+const FAUCET_AUTHORITY = new PublicKey("EftrgEw3B744jSihxjrWcX7pW7Y6WTxBJw7RhrGbU2vi");
+
+async function pickRole(connection: Connection): Promise<"builder" | "player"> {
+  try {
+    const lamports = await connection.getBalance(FAUCET_AUTHORITY);
+    return lamports - 0.2 * LAMPORTS_PER_SOL >= 2 * LAMPORTS_PER_SOL ? "builder" : "player";
+  } catch {
+    return "player";
+  }
+}
+
 export async function fundBurner(connection: Connection, owner: PublicKey): Promise<FundResult> {
   try {
+    const role = await pickRole(connection);
     const res = await fetch(DEVNET.faucetUrl, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ wallet: owner.toBase58(), role: "builder" }),
+      body: JSON.stringify({ wallet: owner.toBase58(), role }),
     });
     const body = await res.json();
     if (!res.ok) {
