@@ -519,7 +519,7 @@ function BetPage({ id, wallet }: { id: string; wallet: Wallet }) {
             </p>
             <p className="hint">
               Not in the bet? You can still back a side: {Math.round(bet.effectiveLpBps / 100)}% of the pot is liquidity
-              on a pm-AMM market (2% fee, half of it flows back into the pot).
+              on a pm-AMM market (2% fee, half of it flows back into the pot) If the bet is voided, a one-sided position bought here pays nothing.
             </p>
             <div className="two">
               <button
@@ -572,7 +572,7 @@ function BetPage({ id, wallet }: { id: string; wallet: Wallet }) {
 
         {phase === "can-void" && (
           <div className="act">
-            <p>No result was posted in time. Voiding refunds every stake pro-rata.</p>
+            <p>No result was posted in time. Voiding refunds every stake pro-rata. Outside traders holding only one side get nothing.</p>
             <button className="primary" disabled={!ready} onClick={() => run("Bet voided", () => client.send.voidBetVault(pda))}>
               Void and refund everyone
             </button>
