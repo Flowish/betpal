@@ -56,6 +56,12 @@ npm run build   # static site in dist/
 
 Try the full cycle in about 8 minutes: start the line with `Quick demo:`. That gives a 90-second join window and a result time about 8 minutes out. Open the invite link in a second browser profile to play the other side.
 
+## Verified on devnet
+
+On 8 Dec 2026 a full cycle ran from the live demo: create, join, lock, an outside trade, result, settle and claim. The settled bet is here: https://flowish.github.io/betpal/#/bet/DfWGkeDMHFEUScosF3D9zhHjcdk7qCd7t5vjng9Z8HP6
+
+The pm-AMM faucet currently gives each burner wallet 0.02 SOL, which covers joining and trading. Creating and locking a bet took about 0.03 SOL in that run. If the wallet runs short, paste its address into https://faucet.solana.com.
+
 ## Limits
 
 - Devnet only. The burner key lives in `localStorage`; never use this pattern with real funds.
