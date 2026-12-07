@@ -111,7 +111,7 @@ function Home({ wallet }: { wallet: Wallet }) {
     if (!wallet.client) return;
     setErr(null);
     try {
-      const w = windows(terms.deadline);
+      const w = windows(terms.deadline, new Date(), terms.quickDemo);
       setBusy("Creating the escrow vault…");
       const { betVaultPda } = await wallet.client.send.createBetVault({
         name: terms.question,
@@ -119,7 +119,7 @@ function Home({ wallet }: { wallet: Wallet }) {
         marketDurationSecs: w.marketDurationSecs,
         minTotal: 2,
         lpBps: 5000,
-        voidGraceSecs: terms.quickDemo ? 300 : 7 * 86400,
+        voidGraceSecs: w.marketDurationSecs < 3600 ? 300 : 7 * 86400,
       });
       setBusy("Locking your stake on YES…");
       await wallet.client.send.betCommit(new PublicKey(betVaultPda), "yes", terms.stake);
